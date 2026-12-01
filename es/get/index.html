@@ -148,6 +148,8 @@
              padding:10px 16px;font-size:.92rem;font-weight:600;line-height:1.45}
       .promo[hidden]{display:none}
     </style>
+      <script>(function(){var m=location.search.match(/[?&]ab=([ab])/),v=m?m[1]:(Math.random()<.5?"a":"b");
+      if(v==="b")document.documentElement.classList.add("ab-b");})();</script>
   </head>
   <body>
     <div class="wrap">
@@ -164,6 +166,7 @@
           <div>
             <h1>Encontrad juntos el nombre de vuestro bebé</h1>
             <p class="lead va">Tú y tu pareja deslizáis nombres cada uno en su móvil. Un nombre solo es un match cuando os gusta a los dos.</p>
+            <p class="offer vb"><strong>🎁 3 días ilimitados, gratis</strong><span>Conecta con tu pareja y los dos deslizáis sin límite. Gratis para empezar.</span></p>
             <div class="store">
               <a class="btn" id="ios" data-track="ios" href="https://apps.apple.com/app/id6764676399">Descargar en el App Store</a>
               <a class="btn btn--ghost" id="play" data-track="android" href="https://play.google.com/store/apps/details?id=com.daanvos.namenest">Disponible en Google Play</a>
@@ -178,7 +181,6 @@
 
         <div class="get-grid">
           <section class="get-card">
-            <p class="promo" id="promo">Black Friday: Premium a precio de lanzamiento hasta el 1 de diciembre.</p>
 
             <h2>Desbloquear Premium</h2>
             <p>Un solo pago, compartido con tu pareja. Sin suscripción — verás el precio en tu moneda al pagar.</p>
@@ -188,7 +190,7 @@
               <li>Funciona en el móvil que ya tienes</li>
             </ul>
             <div class="btns">
-              <a class="btn btn--ghost" id="buy" data-track="web" href="https://buy.stripe.com/9B6aEXb7tbqIgpme8wds402">Comprar Premium</a>
+              <a class="btn btn--ghost" id="buy" data-track="web" href="https://buy.stripe.com/eVq3cvb7teCU0qo0hGds401">Comprar Premium</a>
             </div>
             <p class="note">Recibirás un correo con un enlace que añade Premium a tu cuenta.</p>
           </section>
@@ -257,9 +259,9 @@
         // Spanish homepage, or paid traffic to the download page loses it.
         if(DIRS[want]&&want!=="en"){ window.babinomRedirecting=true; location.replace(DIRS[want]+"get/"+location.search+location.hash); }
       })();
-      window.babinomTrack=function(p,l){var ct=(new URLSearchParams(location.search).get("ct")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,40);function send(ev){try{fetch("https://ivydlnahcnembpjnmntm.supabase.co/rest/v1/rpc/log_site_event",{method:"POST",keepalive:true,headers:{"apikey":"sb_publishable_PcSALrHel13xq_O4OnqR_w_pPoOlLFV","Content-Type":"application/json"},body:JSON.stringify({p_page:p,p_lang:l,p_ct:ct,p_event:ev})}).catch(function(){})}catch(e){}}if(!window.babinomRedirecting)send("view");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-track]");if(a)send(a.getAttribute("data-track"))},true);return ct};babinomTrack("get","es");
+      window.babinomTrack=function(p,l){var ct=(new URLSearchParams(location.search).get("ct")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,40);function send(ev){try{fetch("https://ivydlnahcnembpjnmntm.supabase.co/rest/v1/rpc/log_site_event",{method:"POST",keepalive:true,headers:{"apikey":"sb_publishable_PcSALrHel13xq_O4OnqR_w_pPoOlLFV","Content-Type":"application/json"},body:JSON.stringify({p_page:p,p_lang:l,p_ct:ct,p_event:ev})}).catch(function(){})}catch(e){}}if(!window.babinomRedirecting)send("view");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-track]");if(a)send(a.getAttribute("data-track"))},true);return ct};babinomTrack(document.documentElement.classList.contains("ab-b")?"get_b":"get","es");
       (function(){
-        var AFF={"verloscast":"https://buy.stripe.com/4gM9AT8ZleCUa0Yd4sds400"},GEN="https://buy.stripe.com/eVq3cvb7teCU0qo0hGds401",PROMO={"url":"https://buy.stripe.com/9B6aEXb7tbqIgpme8wds402","end":1796164556000};
+        var AFF={"verloscast":"https://buy.stripe.com/4gM9AT8ZleCUa0Yd4sds400"},GEN="https://buy.stripe.com/eVq3cvb7teCU0qo0hGds401",PROMO=null;
         if(!(PROMO&&Date.now()<PROMO.end)){var pe=document.getElementById("promo");if(pe)pe.hidden=true;}
         var qs=new URLSearchParams(location.search);
         var ref=(qs.get("ref")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);
