@@ -98,16 +98,17 @@
             'Keep this email — the link never expires.';
         }
 
-        // Try the app automatically. If it is installed this replaces the page
-        // immediately; if it is not, nothing visible happens and the buttons
-        // above are the fallback.
-        //
-        // DELIBERATELY NOT a redirect to the store on a timer. That pattern
-        // misfires constantly — a slow app launch, an iOS "Open in?" prompt
-        // left unanswered, or a backgrounded tab all look identical to "not
-        // installed", and it would yank someone out of the app they just
-        // successfully opened.
-        window.location.href = deepLink;
+        // NO automatic hand-off any more (audit 2026-12-01, X3). The token is a
+        // bearer token: whoever redeems it first owns the purchase. A
+        // `babinom://` URL is unverified, so on Android any installed app can
+        // register the same scheme and receive it. Since 2026-12-01 /claim is a
+        // VERIFIED link (the AASA lists it; Android builds after 1.0.12 carry a
+        // /claim app-link filter), so when the app is installed the email link
+        // opens it directly and this page never loads. The page now loads only
+        // when the app is missing or the link was opened somewhere that skips
+        // app links; the button above stays as an explicit, user-chosen
+        // fallback for Android builds that predate the /claim filter.
+        // Remove the button once every supported Android build has it.
       })();
     </script>
   </body>

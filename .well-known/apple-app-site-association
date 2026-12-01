@@ -10,9 +10,16 @@
           "/confirmed",
           "/confirmed/*",
           "/reset-password",
-          "/reset-password/*"
+          "/reset-password/*",
+          "/claim",
+          "/claim/*"
         ]
       }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "8M8FD3KA57.com.daanvos.namenest"
     ]
   }
 }
